@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Sound Sculpture</title>
+<link rel="stylesheet" href="frontend/css/style.css">
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<video id="vidHidden" autoplay playsinline muted style="display:none"></video>
+<input type="file" id="fileInput" accept="audio/*">
+
+<div id="topbar">
+  <div id="logo">SOUND <span>SCULPTURE</span></div>
+  <div class="sep"></div>
+  <button class="btn" id="btnMic" onclick="toggleMic()">MIC OFF</button>
+  <button class="btn" id="btnAudio" onclick="document.getElementById('fileInput').click()">UPLOAD AUDIO</button>
+  <button class="btn" id="btnPlay" onclick="togglePlay()" style="display:none">▶ PLAY</button>
+  <div class="sep"></div>
+  <button class="btn" id="btnCam" onclick="toggleCam()">CAM OFF</button>
+  <div class="sep"></div>
+  <button class="btn active" id="btnForm" onclick="toggleFormation()">◉ FORMATION</button>
+  <div class="sep"></div>
+  <button class="btn" id="btnShape" onclick="cycleShape()">BOX</button>
+  <button class="btn" id="btnColor" onclick="cycleColor()">PALETTE 1</button>
+  <button class="btn" id="btnCount" onclick="cycleCount()">3000</button>
+</div>
+
+<div id="meters">
+  <div class="mrow"><span class="mlbl">BASS</span><div class="mbar"><div class="mfill" id="fBass"></div></div></div>
+  <div class="mrow"><span class="mlbl">MID</span><div class="mbar"><div class="mfill" id="fMid"></div></div></div>
+  <div class="mrow"><span class="mlbl">HIGH</span><div class="mbar"><div class="mfill" id="fHigh"></div></div></div>
+  <div class="mrow"><span class="mlbl">BEAT</span><div class="mbar"><div class="mfill" id="fBeat"></div></div></div>
+  <div class="mrow"><span class="mlbl">MOVE</span><div class="mbar"><div class="mfill" id="fMotion"></div></div></div>
+</div>
+
+<div id="formInfo">
+  <div class="frow"><span>MODE</span><span class="fval" id="fiMode">SCATTER</span></div>
+  <div class="frow"><span>BLEND</span><span class="fval" id="fiBlend">0%</span></div>
+  <div class="frow"><span>DEFORM</span><span class="fval" id="fiDeform">0.00</span></div>
+  <div class="frow"><span>RADIUS</span><span class="fval" id="fiRadius">0.00</span></div>
+</div>
+
+<div id="panIndicator">
+  <div id="panTitle">◈ STEREO PAN</div>
+  <div id="panTrack"><div id="panDot"></div></div>
+  <div id="panValue">● CENTER</div>
+  <div id="panLabels"><span>◀ L</span><span>R ▶</span></div>
+</div>
+
+<div id="preview"><video id="vidPreview" autoplay playsinline muted></video></div>
+<div id="uploadToast"></div>
+<div id="status">Nhấn MIC hoặc UPLOAD AUDIO để bắt đầu</div>
+
+<div id="hint">
+  <span>MIC / UPLOAD — nguồn âm thanh</span>
+  <span>◉ FORMATION — tập hợp thành cầu biến dạng</span>
+  <span>CAM — giơ tay trái/phải để điều khiển Stereo Pan</span>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="frontend/js/three-setup.js"></script>
+<script src="frontend/js/audio-engine.js"></script>
+<script src="frontend/js/camera-handler.js"></script>
+<script src="frontend/js/visualizer.js"></script>
+<script src="frontend/js/main.js"></script>
+</body>
+</html>
