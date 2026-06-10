@@ -10,7 +10,6 @@
 <canvas id="canvas"></canvas>
 <video id="vidHidden" autoplay playsinline muted style="display:none"></video>
 <input type="file" id="fileInput" accept="audio/*">
-
 <div id="topbar">
   <div id="logo">SOUND <span>SCULPTURE</span></div>
   <div class="sep"></div>
@@ -22,11 +21,12 @@
   <div class="sep"></div>
   <button class="btn active" id="btnForm" onclick="toggleFormation()">◉ FORMATION</button>
   <div class="sep"></div>
+  <button class="btn" id="btnAiMusic" onclick="toggleAiPanel()" style="border-color:rgba(52,211,153,.5);color:rgba(52,211,153,.8)">✦ AI MUSIC</button>
+  <div class="sep"></div>
   <button class="btn" id="btnShape" onclick="cycleShape()">BOX</button>
   <button class="btn" id="btnColor" onclick="cycleColor()">PALETTE 1</button>
   <button class="btn" id="btnCount" onclick="cycleCount()">3000</button>
 </div>
-
 <div id="meters">
   <div class="mrow"><span class="mlbl">BASS</span><div class="mbar"><div class="mfill" id="fBass"></div></div></div>
   <div class="mrow"><span class="mlbl">MID</span><div class="mbar"><div class="mfill" id="fMid"></div></div></div>
@@ -34,29 +34,58 @@
   <div class="mrow"><span class="mlbl">BEAT</span><div class="mbar"><div class="mfill" id="fBeat"></div></div></div>
   <div class="mrow"><span class="mlbl">MOVE</span><div class="mbar"><div class="mfill" id="fMotion"></div></div></div>
 </div>
-
 <div id="formInfo">
   <div class="frow"><span>MODE</span><span class="fval" id="fiMode">SCATTER</span></div>
   <div class="frow"><span>BLEND</span><span class="fval" id="fiBlend">0%</span></div>
   <div class="frow"><span>DEFORM</span><span class="fval" id="fiDeform">0.00</span></div>
   <div class="frow"><span>RADIUS</span><span class="fval" id="fiRadius">0.00</span></div>
 </div>
-
 <div id="panIndicator">
   <div id="panTitle">◈ STEREO PAN</div>
   <div id="panTrack"><div id="panDot"></div></div>
   <div id="panValue">● CENTER</div>
   <div id="panLabels"><span>◀ L</span><span>R ▶</span></div>
 </div>
-
+<div id="volIndicator">
+  <div id="volTitle">VOL</div>
+  <div id="volTrack"><div id="volFill" style="height:70%"></div></div>
+  <div id="volValue">70%</div>
+</div>
+<div id="zoomIndicator">
+  <div id="zoomTitle">ZOOM</div>
+  <div id="zoomTrack"><div id="zoomFill" style="height:10%"></div></div>
+  <div id="zoomValue">1×</div>
+</div>
 <div id="preview"><video id="vidPreview" autoplay playsinline muted></video></div>
 <div id="uploadToast"></div>
 <div id="status">Nhấn MIC hoặc UPLOAD AUDIO để bắt đầu</div>
-
 <div id="hint">
   <span>MIC / UPLOAD — nguồn âm thanh</span>
   <span>◉ FORMATION — tập hợp thành cầu biến dạng</span>
-  <span>CAM — giơ tay trái/phải để điều khiển Stereo Pan</span>
+  <span>CAM — tay TRÁI/PHẢI → Pan · LÊN/XUỐNG → Volume · DANG RỘNG/THU VỀ → Zoom</span>
+</div>
+<div id="aiPanel">
+  <h2>✦ AI MUSIC GENERATOR</h2>
+  <p>Nhập mô tả nhạc bạn muốn — AI sẽ phân tích và tổng hợp âm thanh trực tiếp</p>
+  <textarea id="aiPrompt" placeholder="Ví dụ: nhạc lo-fi buổi tối, chậm và thư giãn, có piano nhẹ nhàng&#10;hoặc: EDM năng lượng cao, bass mạnh, 140 BPM&#10;hoặc: ambient không gian, drone mystical, rất chậm"></textarea>
+  <div class="aiRow">
+    <button class="aiTag" onclick="setPrompt('lo-fi chill buổi tối, piano nhẹ, 75 BPM')">lo-fi chill</button>
+    <button class="aiTag" onclick="setPrompt('EDM năng lượng cao, synth mạnh, bass drop, 138 BPM')">EDM</button>
+    <button class="aiTag" onclick="setPrompt('ambient không gian, drone huyền bí, rất chậm, 55 BPM')">ambient</button>
+    <button class="aiTag" onclick="setPrompt('jazz đêm khuya, piano chord, thư giãn, 90 BPM')">jazz</button>
+    <button class="aiTag" onclick="setPrompt('cinematic epic, dàn dây, hùng tráng, 100 BPM')">cinematic</button>
+    <button class="aiTag" onclick="setPrompt('techno tối, repetitive beat, bass nặng, 130 BPM')">techno</button>
+  </div>
+  <div class="aiBtns">
+    <span id="aiStatus">Nhập mô tả và nhấn Generate</span>
+    <button id="btnCloseAi" onclick="toggleAiPanel()">ĐÓNG</button>
+    <button id="btnGenerate" onclick="generateMusic()">✦ GENERATE</button>
+  </div>
+</div>
+<div id="aiMusicBar">
+  <span id="aiMusicLabel">✦ AI MUSIC</span>
+  <span id="aiMusicName">—</span>
+  <button id="btnStopAi" onclick="stopAiMusic()">■ STOP</button>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -64,6 +93,7 @@
 <script src="frontend/js/audio-engine.js"></script>
 <script src="frontend/js/camera-handler.js"></script>
 <script src="frontend/js/visualizer.js"></script>
+<script src="frontend/js/ai-music.js"></script>
 <script src="frontend/js/main.js"></script>
 </body>
 </html>
